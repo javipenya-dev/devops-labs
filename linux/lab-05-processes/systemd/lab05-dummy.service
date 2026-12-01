@@ -1,0 +1,11 @@
+[Unit]
+Description=Lab05 dummy service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -c 'while true; do echo "tick $(date)" >> /tmp/lab05.log; sleep 5; done'
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

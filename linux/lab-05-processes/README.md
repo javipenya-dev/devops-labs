@@ -383,4 +383,3 @@ Last `tick` at 21:51:52 confirms the orphan stopped writing. Clean state.
 - Systemd is the source of truth for long-running work. A service is not "running" or "stopped" — it's `active`, `failed`, `activating`, or `inactive` with sub-states. Timers are the modern cron; socket activation changes how services boot. This is not optional knowledge for SRE.
 - The `Type=simple` + `bash -c 'while ...'` pattern is leaky. A well-designed unit uses `KillMode=control-group` and an external script. Fix scheduled for Lab 06.
 - The best lesson came from a bug I found by accident. A simple `pstree` exposed a real orphan; chasing it taught `ps -o lstart,user`, `/proc` permissions, and `CAP_SYS_PTRACE` — three things no tutorial gives you in one sitting.
-README_END
